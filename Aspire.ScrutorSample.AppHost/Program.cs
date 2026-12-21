@@ -7,6 +7,8 @@ var redis = builder.AddRedis("Redis").WithRedisCommander();
 
 builder.AddDotnetProject("aspire-scrutorsample-restful", "../Aspire.ScrutorSample.RESTful/Aspire.ScrutorSample.RESTful.csproj")
 	.WithReference(mongodb)
-	.WithReference(redis);
+	.WithReference(redis)
+	.WaitFor(mongodb)
+	.WaitFor(redis);
 
 builder.Build().Run();
