@@ -148,7 +148,7 @@ internal class UserRedisCacheGetRepository(
 		{
 			var redisValue = await database.StringGetAsync(key).ConfigureAwait(false);
 
-			return string.IsNullOrWhiteSpace(redisValue) ? null : JsonSerializer.Deserialize<UserInfo?>(redisValue!, _SerializerOptions);
+			return string.IsNullOrWhiteSpace(redisValue) ? null : JsonSerializer.Deserialize<UserInfo?>((string)redisValue!, _SerializerOptions);
 		}
 
 		return null;

@@ -5,7 +5,7 @@ var mongodb = mongo.AddDatabase("Mongodb");
 
 var redis = builder.AddRedis("Redis").WithRedisCommander();
 
-builder.AddProject<Projects.Aspire_ScrutorSample_RESTful>("aspire-scrutorsample-restful")
+builder.AddDotnetProject("aspire-scrutorsample-restful", "../Aspire.ScrutorSample.RESTful/Aspire.ScrutorSample.RESTful.csproj")
 	.WithReference(mongodb)
 	.WithReference(redis);
 
